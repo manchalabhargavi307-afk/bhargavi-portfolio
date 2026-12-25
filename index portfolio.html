@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Bhargavi Manchala, Data Science student at Mohan Babu University.">
+  <title>Bhargavi Manchala | Data Science & AI</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --panel: #101a2b;
+      --panel2: #142238;
+      --text: #edf4ff;
+      --muted: #a9b8ce;
+      --accent: #66e3d2;
+      --accent2: #8da8ff;
+      --line: rgba(180, 205, 240, .16);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(84, 113, 220, .18), transparent 34rem),
+        radial-gradient(ellipse at 0% 30%, rgba(56, 210, 190, .10), transparent 30rem),
+        var(--bg);
+      color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8, 13, 24, .82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .4px; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover, .textlink:hover { color: var(--accent); }
+    .hero { padding: 100px 0 84px; display: grid; grid-template-columns: 1.4fr .8fr; gap: 50px; align-items: center; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2.4px; font-size: .76rem; font-weight: 800; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.04; letter-spacing: -2.8px; margin: 16px 0 20px; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); font-size: 1.12rem; max-width: 650px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 10px; font-weight: 750; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #06131b; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-card { padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(20,34,56,.95), rgba(13,22,37,.88)); box-shadow: 0 24px 70px rgba(0,0,0,.24); }
+    .orbit { width: 150px; height: 150px; margin: 0 auto 22px; border-radius: 50%; display: grid; place-items: center; font-size: 3rem; font-weight: 900; color: var(--accent); border: 1px solid rgba(102,227,210,.55); box-shadow: 0 0 0 14px rgba(102,227,210,.05), 0 0 55px rgba(102,227,210,.12); }
+    .hero-card p { color: var(--muted); text-align: center; }
+    section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 28px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.8px; }
+    .sub { color: var(--muted); margin-top: 7px; }
+    .about-grid, .project-grid, .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { padding: 24px; border-radius: 16px; background: rgba(16,26,43,.86); border: 1px solid var(--line); }
+    .card h3 { margin-bottom: 9px; font-size: 1.12rem; }
+    .card p { color: var(--muted); }
+    .taglist { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { padding: 8px 13px; border: 1px solid rgba(102,227,210,.25); color: #c7fff6; background: rgba(102,227,210,.07); border-radius: 999px; font-size: .9rem; }
+    .project-type { color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+    .project-grid .card { min-height: 190px; }
+    .timeline { border-left: 1px solid rgba(102,227,210,.45); padding-left: 22px; margin-left: 7px; }
+    .timeline-item { position: relative; padding: 0 0 24px; }
+    .timeline-item::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); left: -28px; top: 8px; }
+    .timeline-item p { color: var(--muted); }
+    .contact-grid .card { display: flex; flex-direction: column; gap: 6px; }
+    .textlink { color: var(--accent); overflow-wrap: anywhere; }
+    footer { padding: 28px 0 38px; color: var(--muted); text-align: center; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .navlinks { gap: 12px; font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; padding: 72px 0 60px; gap: 35px; }
+      .hero-card { max-width: 420px; }
+      .about-grid, .project-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 8px; }
+      .navlinks { flex-wrap: wrap; }
+      h1 { letter-spacing: -1.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">BHARGAVI<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Activities</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <p class="eyebrow">Data Science Student · Aspiring AI Builder</p>
+        <h1>Hi, I'm<br><span>Bhargavi Manchala.</span></h1>
+        <p class="intro">I'm a third-year Computer Science student specializing in Data Science at Mohan Babu University. I'm building my skills in programming, data science and AI, and enjoy learning by working on practical projects and team challenges.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="orbit">BM</div>
+        <p><strong>Curious mind. Practical learning.</strong><br>Interested in AI, Agentic AI and solving real-world problems.</p>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">A little about me</p><h2>About Me</h2></div>
+        <div class="about-grid">
+          <article class="card">
+            <h3>Education</h3>
+            <p><strong>Mohan Babu University</strong><br>B.Tech – Computer Science and Engineering (Data Science)<br>Currently in 3rd year</p>
+          </article>
+          <article class="card">
+            <h3>What I'm exploring</h3>
+            <p>I'm interested in artificial intelligence, multi-agent systems, data science and building useful technology. I enjoy collaborating with teammates, learning new tools and turning ideas into working projects.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">What I'm learning</p><h2>Skills</h2><p class="sub">A growing skill set — learning through coursework and practice.</p></div>
+        <div class="taglist">
+          <span class="tag">Python (Basics)</span><span class="tag">C++ (Basics)</span><span class="tag">Data Science</span><span class="tag">HTML</span><span class="tag">Problem Solving</span><span class="tag">Communication</span><span class="tag">Team Collaboration</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Selected work</p><h2>Projects</h2><p class="sub">A couple of projects I've worked on with a focus on learning and implementation.</p></div>
+        <div class="project-grid">
+          <article class="card">
+            <p class="project-type">Academic project</p>
+            <h3>Smart Home Fire Detector</h3>
+            <p>A smart-home safety project focused on fire detection. Add a short explanation of the sensors, tools and working process here when you are ready to share the technical details.</p>
+          </article>
+          <article class="card">
+            <p class="project-type">Hackathon project</p>
+            <h3>Multi-Agent AI Reasoning & Verification Engine</h3>
+            <p>A team-built AI project exploring a multi-agent workflow with planning, research, tool use, verification and review. The project focused on grounding outputs in evidence and checking responses for reliability.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Learning beyond class</p><h2>Activities & Achievements</h2></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Multi-Agent AI Hackathon</h3>
+            <p>Collaborated with a team to build a Multi-Agent AI Reasoning & Verification Engine and presented the project. Participation experience.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>AWS – Introduction to Cloud Computing</h3>
+            <p>Participated in an introductory cloud computing learning session hosted at Mohan Babu University.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>CoreDataLabs Campus Ambassador</h3>
+            <p>Campus ambassador involvement, supporting awareness of industry-oriented learning opportunities.</p>
+          </div>
+        </div>
+        <p class="sub" style="margin-top:14px">Add certificate links or event dates here when you have them.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">Let's connect</p><h2>Contact</h2><p class="sub">Open to learning opportunities, hackathons and collaboration.</p></div>
+        <div class="contact-grid">
+          <div class="card"><h3>Email</h3><a class="textlink" href="mailto:bhargavimanchalaa@gmail.com">bhargavimanchalaa@gmail.com</a></div>
+          <div class="card"><h3>LinkedIn</h3><a class="textlink" href="https://www.linkedin.com/in/manchala-bhargavi-aa65222ba" target="_blank" rel="noopener noreferrer">linkedin.com/in/manchala-bhargavi-aa65222ba</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© <span id="year"></span> Bhargavi Manchala · Built with HTML & CSS</div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
